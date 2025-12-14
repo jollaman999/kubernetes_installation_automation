@@ -1364,10 +1364,10 @@ resource "null_resource" "cri_o_install" {
     provisioner "remote-exec" {
         inline = [
             "#!/bin/bash",
-            "echo \"deb [signed-by=/etc/apt/keyrings/cri-o-apt-keyring.gpg] https://pkgs.k8s.io/addons:/cri-o:/stable:/v${var.kubernetes_version}/deb/ /\" | tee /etc/apt/sources.list.d/cri-o.list",
+            "echo \"deb [signed-by=/etc/apt/keyrings/cri-o-apt-keyring.gpg] https://download.opensuse.org/repositories/isv:/cri-o:/stable:/v${var.kubernetes_version}/deb/ /\" | tee /etc/apt/sources.list.d/cri-o.list",
             "rm -f /etc/apt/keyrings/cri-o-apt-keyring.gpg",
             "mkdir -p /etc/apt/keyrings",
-            "curl -fsSL https://pkgs.k8s.io/addons:/cri-o:/stable:/v${var.kubernetes_version}/deb/Release.key | gpg --dearmor -o /etc/apt/keyrings/cri-o-apt-keyring.gpg",
+            "curl -fsSL https://download.opensuse.org/repositories/isv:/cri-o:/stable:/v${var.kubernetes_version}/deb/Release.key | gpg --dearmor -o /etc/apt/keyrings/cri-o-apt-keyring.gpg",
             "apt-get update",
             "apt-get install -y cri-o"
         ]
