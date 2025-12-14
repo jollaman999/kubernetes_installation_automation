@@ -1,0 +1,49 @@
+#!/bin/bash
+
+export RUN_PATH=`dirname $0`
+
+((
+
+if [ "$EUID" -ne 0 ]; then
+  echo "[!] Please run as root or use sudo!"
+  exit 1
+fi
+
+. $RUN_PATH/scripts/tofu/tofu_bin_path
+
+if [ "$OS_Dir" = "linux" ] && [ "$ARCH" = 'amd64' ]; then
+  rm -rf /tmp/tofu-auto
+  mkdir -p /tmp/
+  cp -RpPf $RUN_PATH/tofu /tmp/tofu-auto
+  export TF_CLI_CONFIG_FILE=$RUN_PATH/tofu/.terraformrc
+fi
+
+$RUN_PATH/bin/$TOFU_PATH/tofu init
+STATUS=`echo $?`
+if [ "$STATUS" != 0 ]; then
+  echo "[!] ERROR: Tofu initialization failed!"
+  if [ "$OS_Dir" = "linux" ] && [ "$ARCH" = 'amd64' ]; then
+    rm -rf /tmp/.terraform
+    rm -rf /tmp/tofu-auto
+  fi
+  exit 1;
+fi
+$RUN_PATH/bin/$TOFU_PATH/tofu apply
+STATUS=`echo $?`
+if [ "$STATUS" != 0 ]; then
+  echo "[!] ERROR: Server installation failed!"
+  if [ "$OS_Dir" = "linux" ] && [ "$ARCH" = 'amd64' ]; then
+    rm -rf /tmp/.terraform
+    rm -rf /tmp/tofu-auto
+  fi
+  exit 1;
+fi
+
+if [ "$OS_Dir" = "linux" ] && [ "$ARCH" = 'amd64' ]; then
+    rm -rf /tmp/.terraform
+    rm -rf /tmp/tofu-auto
+  fi
+
+echo "[*] Installation finished!"
+
+) 2>&1) | tee $RUN_PATH/log.out
