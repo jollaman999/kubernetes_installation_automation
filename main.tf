@@ -1469,9 +1469,32 @@ resource "null_resource" "kubeadm_install_kubeadm" {
     }
 }
 
-resource "null_resource" "kubeadm_create_cluster" {
+resource "null_resource" "kubeadm_turn_off_swap" {
     depends_on = [
         null_resource.kubeadm_install_kubeadm
+    ]
+
+    for_each = local.hosts_ips
+
+    connection {
+        type     = "ssh"
+        user     = "root"
+        password = var.kubernetes_nodes_ssh_root_password
+        host     = each.key
+    }
+
+    provisioner "remote-exec" {
+        inline = [
+            "#!/bin/bash",
+            "swapoff -a",
+            "sed -i '/swap/s/^/#/' /etc/fstab"
+        ]
+    }
+}
+
+resource "null_resource" "kubeadm_create_cluster" {
+    depends_on = [
+        null_resource.kubeadm_turn_off_swap
     ]
 
     connection {
