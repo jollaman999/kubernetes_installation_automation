@@ -2,7 +2,7 @@
 enable_infra_configuration = false
 
 /* Kubernetes Settings */
-kubernetes_version = "1.34"
+kubernetes_version = "1.36"
 kubernetes_pod_network_cidr = "172.16.0.0/24"
 
 /* Node Settings */
@@ -27,9 +27,9 @@ worker_node_external_gateway_ip_address = "192.168.10.1"
 worker_node_external_interface = "eth1"
 
 /* Calico Settings */
-calico_version = "3.31.2"
+calico_version = "3.32.1"
 
 /* MetalLB Settings */
-metallb_version = "0.15.3"
+metallb_version = "0.16.1"
 metallb_ip_pool_start_ip_address = "192.168.10.20"
 metallb_ip_pool_end_ip_address = "192.168.10.39"
