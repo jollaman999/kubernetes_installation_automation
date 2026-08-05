@@ -1757,6 +1757,7 @@ resource "null_resource" "kubernetes_delete_metallb_webhook_service" {
     provisioner "remote-exec" {
         inline = [
             "#!/bin/bash",
+            "export KUBECONFIG=/etc/kubernetes/admin.conf",
             "echo \"[*] Deleting MetalLB's webhook-service...\"",
             "kubectl delete validatingwebhookconfigurations metallb-webhook-configuration",
             "STATUS=`echo $?`",
