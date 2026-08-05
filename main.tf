@@ -1637,6 +1637,8 @@ resource "null_resource" "kubernetes_install_calico" {
             "kubectl delete ns calico-apiserver --grace-period=0 --force > /dev/null 2>&1",
             "kubectl delete ns tigera-operator --grace-period=0 --force > /dev/null 2>&1",
             "helm repo add projectcalico https://projectcalico.docs.tigera.io/charts",
+            "helm repo update projectcalico",
+            "helm template calico-crds projectcalico/crd.projectcalico.org.v1 --version v${var.calico_version} | kubectl apply --server-side -f -",
             "kubectl create namespace tigera-operator",
             "helm install calico projectcalico/tigera-operator --version v${var.calico_version} --namespace tigera-operator"
         ]
