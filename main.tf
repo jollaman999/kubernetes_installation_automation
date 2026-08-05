@@ -1372,7 +1372,7 @@ resource "null_resource" "cri_o_install" {
             "mkdir -p /etc/apt/keyrings",
             "curl -fsSL https://download.opensuse.org/repositories/isv:/cri-o:/stable:/v${var.kubernetes_version}/deb/Release.key | gpg --dearmor -o /etc/apt/keyrings/cri-o-apt-keyring.gpg",
             "apt-get update",
-            "apt-get install -y cri-o"
+            "apt-get install -y cri-o cri-tools"
         ]
     }
 }
